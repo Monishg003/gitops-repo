@@ -1,0 +1,39 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: springboot-staging
+  namespace: argocd
+  labels:
+    environment: staging
+    team: backend
+  # Auto-delete when this manifest is deleted
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+
+  # Where the manifests live
+  source:
+    repoURL: file:///home/ubuntu/day22-argocd/gitops-repo
+    targetRevision: HEAD
+    path: apps/springboot-app/overlays/staging
+
+  # Where to deploy
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: staging
+
+  # Sync policy
+  syncPolicy:
+    automated:
+      prune: true        # delete resources removed from Git
+      selfHeal: true     # fix manual changes to cluster
+    syncOptions:
+      - CreateNamespace=true    # create namespace if missing
+      - PrunePropagationPolicy=foreground
+    retry:
+      limit: 5
+      backoff:
+        duration: 5s
+        factor: 2
+        maxDuration: 3m

@@ -1,0 +1,31 @@
+# This single ArgoCD Application manages
+# ALL other ArgoCD Applications
+# One file to rule them all
+
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: app-of-apps
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+
+  source:
+    repoURL: file:///home/ubuntu/day22-argocd/gitops-repo
+    targetRevision: HEAD
+    path: argocd/apps        # watches this directory
+                             # any Application yaml here
+                             # gets applied to ArgoCD
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
