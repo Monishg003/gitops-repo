@@ -12,7 +12,7 @@ spec:
   project: default
 
   source:
-    repoURL: file:///home/ubuntu/day22-argocd/gitops-repo
+    repoURL: file:///tmp/gitops-repo
     targetRevision: HEAD
     path: apps/springboot-app/overlays/production
 
