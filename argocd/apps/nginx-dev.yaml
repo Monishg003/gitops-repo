@@ -15,7 +15,7 @@ spec:
   source:
     repoURL: file:///tmp/gitops-repo
     targetRevision: HEAD
-    path: argocd/apps
+    path: apps/nginx-app/overlays/dev
 
   destination:
     server: https://kubernetes.default.svc
