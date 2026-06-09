@@ -1,14 +1,10 @@
-# This single ArgoCD Application manages
-# ALL other ArgoCD Applications
-# One file to rule them all
-
 apiVersion: argoproj.io/v1alpha1
 kind: Application
+
 metadata:
   name: nginx-dev
-  namespace: dev-apps
-  finalizers:
-    - resources-finalizer.argocd.argoproj.io
+  namespace: argocd
+
 spec:
   project: default
 
