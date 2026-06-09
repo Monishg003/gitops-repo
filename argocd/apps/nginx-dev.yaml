@@ -9,7 +9,7 @@ spec:
   project: default
 
   source:
-    repoURL: file:///tmp/gitops-repo
+    repoURL: https://github.com/Monishg003/gitops-repo.git
     targetRevision: HEAD
     path: apps/nginx-app/overlays/dev
 

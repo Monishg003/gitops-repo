@@ -13,7 +13,7 @@ spec:
   project: default
 
   source:
-    repoURL: file:///tmp/gitops-repo
+    repoURL: https://github.com/Monishg003/gitops-repo.git
     targetRevision: HEAD
     path: argocd/apps        # watches this directory
                              # any Application yaml here
